@@ -1,0 +1,35 @@
+id: lab-003
+title: "Three Tickets. One Cause."
+purpose: "Learn how seniors think under pressure"
+difficulty: 3
+timebox_minutes: 90
+
+topology:
+  - name: DC1
+    os: windows_server
+    role: domain_controller
+    ip: "10.0.0.10"
+    domain: "corp.local"
+  - name: WS1
+    os: windows_11
+    role: workstation
+  - name: FS1
+    os: windows_server
+    role: file_server
+    optional: true
+
+break:
+  description: "DHCP option 006 (DNS) is wrong, creating login failures, 'no internet', and slow auth across clients."
+  target: "DC1"
+  method: powershell
+  script: break/break.ps1
+
+reset:
+  method: powershell
+  script: reset/reset.ps1
+
+hints:
+  progressive: true
+  rules:
+    - "No commands shown in hints"
+    - "Hints are conceptual"

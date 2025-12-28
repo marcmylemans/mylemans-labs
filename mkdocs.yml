@@ -1,0 +1,13 @@
+site_name: Mylemans Labs
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Labs:
+      - Lab 1 — When Nothing Looks Broken: labs/lab-001-when-nothing-looks-broken/README.md
+      - Lab 2 — You're Certified. Now Fix It.: labs/lab-002-youre-certified-now-fix-it/README.md
+      - Lab 3 — Three Tickets. One Cause.: labs/lab-003-three-tickets-one-cause/README.md
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true

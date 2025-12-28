@@ -1,0 +1,35 @@
+id: lab-002
+title: "You’re Certified. Now Fix It."
+purpose: "Feel the gap between knowing and doing"
+difficulty: 2
+timebox_minutes: 90
+
+topology:
+  - name: DC1
+    os: windows_server
+    role: domain_controller
+    ip: "10.0.0.10"
+    domain: "corp.local"
+  - name: WS1
+    os: windows_11
+    role: workstation
+  - name: FS1
+    os: windows_server
+    role: file_server
+    optional: true
+
+break:
+  description: "WS1 time is skewed and time sync is disabled, causing Kerberos/domain operations to feel 'basic but impossible'."
+  target: "WS1"
+  method: powershell
+  script: break/break.ps1
+
+reset:
+  method: powershell
+  script: reset/reset.ps1
+
+hints:
+  progressive: true
+  rules:
+    - "No commands shown in hints"
+    - "Hints are conceptual"
